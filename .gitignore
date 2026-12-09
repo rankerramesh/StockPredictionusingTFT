@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# ALLOW-LIST: only the source code that builds the inputs and trains, validates
+# and tests the models is published. Everything else (data, models, results,
+# figures, reports, the paper, older tools) stays on this computer.
+# To publish another file, add a line  !/<path>  below.
+# ---------------------------------------------------------------------------
+/*
+
+# repository files
+!/.gitignore
+!/README.md
+!/requirements.txt
+
+# inputs, labels and look-ahead audit
+!/paper_features.py
+!/paper_feature_lists.py
+!/short_term_data_prep.py
+!/nepse_calendar.py
+!/pipeline_config.py
+
+# validation of the input sets
+!/paper_feature_check.py
+
+# training of the four models (and the Kaggle notebook that runs it)
+!/paper_tft_train.py
+!/colab_upload/
+/colab_upload/*
+!/colab_upload/NEPSE_TFT_paper/
+/colab_upload/NEPSE_TFT_paper/*
+!/colab_upload/NEPSE_TFT_paper/paper_tft_kaggle.ipynb
+
+# validation and testing (evaluation); the last four are imported by it
+!/paper_tft_stats.py
+!/paper_stats.py
+!/paper_revision.py
+!/rf_breakout.py
+!/baseline_gbm.py
+!/short_term_train_tft.py
